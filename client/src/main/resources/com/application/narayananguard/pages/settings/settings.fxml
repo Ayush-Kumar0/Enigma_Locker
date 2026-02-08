@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="455.0" minWidth="620.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.application.narayananguard.controllers.Settings.SettingsController">
+   <top>
+      <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="426.0" minWidth="620.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+        <tabs>
+          <Tab text="Auth">
+            <content>
+              <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="426.0" minWidth="620.0">
+                     <children>
+                         <PasswordField fx:id="newPassword" onKeyPressed="#clearLabels" layoutX="130.0" layoutY="78.0" prefHeight="25.0" prefWidth="210.0" promptText="Enter New Password" />
+                        <Button layoutX="253.0" layoutY="117.0" mnemonicParsing="false" onMouseClicked="#setPassword" text="Set Password">
+                           <tooltip>
+                              <Tooltip text="Update Password" />
+                           </tooltip></Button>
+                         <Button layoutX="139.0" layoutY="117.0" mnemonicParsing="false" onMouseClicked="#clearPassword" text="Clear Password">
+                           <tooltip>
+                              <Tooltip text="Lockscreen removal" />
+                           </tooltip></Button>
+                         <TextField fx:id="masterKey" onKeyPressed="#clearLabels" layoutX="130.0" layoutY="182.0" prefHeight="25.0" prefWidth="210.0" promptText="Enter Key" />
+                        <Button layoutX="284.0" layoutY="219.0" mnemonicParsing="false" onMouseClicked="#setMasterKey" text="Set Key">
+                           <tooltip>
+                              <Tooltip text="Key used in Encryption" />
+                           </tooltip></Button>
+                        <Button layoutX="202.0" layoutY="219.0" mnemonicParsing="false" onMouseClicked="#clearMasterKey" text="Clear Key">
+                           <tooltip>
+                              <Tooltip text="Will not use Master Key" />
+                           </tooltip></Button>
+                        <Text layoutX="29.0" layoutY="199.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Master Key:" wrappingWidth="68.552734375" />
+                        <Text layoutX="28.0" layoutY="95.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New Password:" wrappingWidth="87.552734375" />
+                        <Text fx:id="oldPasswordText" layoutX="29.0" layoutY="51.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Old Password:" wrappingWidth="85.552734375" />
+                        <PasswordField fx:id="oldPassword" onKeyPressed="#clearLabels" layoutX="130.0" layoutY="34.0" prefHeight="25.0" prefWidth="210.0" promptText="Enter Old Password" />
+                        <Label fx:id="oldPassLabel" layoutX="360.0" layoutY="34.0" prefHeight="26.0" prefWidth="224.0" />
+                        <Label fx:id="newPassLabel" layoutX="360.0" layoutY="78.0" prefHeight="26.0" prefWidth="224.0" />
+                        <Label fx:id="masterKeyLabel" layoutX="360.0" layoutY="182.0" prefHeight="26.0" prefWidth="224.0" />
+                        <Label fx:id="notification1" layoutX="360.0" layoutY="117.0" prefHeight="26.0" prefWidth="224.0" />
+                        <Label fx:id="notification2" layoutX="360.0" layoutY="219.0" prefHeight="26.0" prefWidth="224.0" />
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+   </top>
+</BorderPane>

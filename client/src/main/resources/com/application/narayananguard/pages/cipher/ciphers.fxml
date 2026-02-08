@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="455.0" minWidth="620.0" style="-fx-background-color: #fefefe;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.application.narayananguard.controllers.Cipher.CiphersController">
+   <top>
+      <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" prefHeight="35.0" prefWidth="620.0" spacing="5.0" style="-fx-border-width: 0px 0px 1px 0px; -fx-border-color: #ddd;" BorderPane.alignment="CENTER_LEFT">
+         <children>
+            <ImageView fx:id="encryptFileButton" onMouseClicked="#openFileSelector" pickOnBounds="true">
+               <image>
+                  <Image url="@../../assets/file.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="encryptFolderButton" onMouseClicked="#openFolderSelector" pickOnBounds="true">
+               <image>
+                  <Image url="@../../assets/folder.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="addEntryButton" layoutX="59.0" layoutY="15.0" onMouseClicked="#openFolderSelector" pickOnBounds="true">
+               <image>
+                  <Image url="@../../assets/add.png" />
+               </image>
+            </ImageView>
+            <TextField fx:id="searchBar" onKeyPressed="#searchDocument" promptText="Search" style="-fx-border-width: 1px; -fx-border-color: #e6e6e6;" HBox.hgrow="ALWAYS">
+               <HBox.margin>
+                  <Insets left="40.0" />
+               </HBox.margin>
+            </TextField>
+            <ImageView fx:id="searchDocumentButton" onMouseClicked="#searchDocument" pickOnBounds="true">
+               <image>
+                  <Image url="@../../assets/search.png" />
+               </image>
+            </ImageView>
+            <TextField fx:id="importUrlBar" maxWidth="1.7976931348623157E308" onKeyPressed="#importData" promptText="Published URL" style="-fx-border-color: #e6e6e6; -fx-border-width: 1px;" HBox.hgrow="ALWAYS">
+               <HBox.margin>
+                  <Insets left="40.0" />
+               </HBox.margin>
+            </TextField>
+            <TextField fx:id="importEncryptionKeyBar" layoutX="406.0" layoutY="14.0" maxWidth="1.7976931348623157E308" onKeyPressed="#importData" promptText="Encryption Key" style="-fx-border-color: #e6e6e6; -fx-border-width: 1px;" HBox.hgrow="ALWAYS" />
+            <ImageView fx:id="importDataButton" onMouseClicked="#importData" pickOnBounds="true">
+               <image>
+                  <Image url="@../../assets/import.png" />
+               </image>
+            </ImageView>
+         </children>
+         <padding>
+            <Insets left="20.0" right="20.0" />
+         </padding>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+      </HBox>
+   </top>
+   <center>
+      <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="420.0" minWidth="620.0" BorderPane.alignment="CENTER">
+         <top>
+            <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minHeight="40.0" minWidth="620.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" prefWidth="620.0" spacing="15.0" BorderPane.alignment="CENTER_LEFT">
+               <BorderPane.margin>
+                  <Insets />
+               </BorderPane.margin>
+               <children>
+                  <Button mnemonicParsing="false" text="Decrypt" />
+                  <Button mnemonicParsing="false" text="Update" />
+                  <Button mnemonicParsing="false" text="Edit" />
+                  <Button mnemonicParsing="false" text="Publish" />
+                  <Button mnemonicParsing="false" text="Delete" />
+               </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <padding>
+                  <Insets left="20.0" right="20.0" />
+               </padding>
+            </HBox>
+         </top>
+         <center>
+            <fx:include source="cipher_table.fxml" />
+         </center>
+      </BorderPane>
+   </center>
+</BorderPane>
